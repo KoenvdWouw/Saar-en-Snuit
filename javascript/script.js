@@ -6,10 +6,27 @@ class Bestelregel {
     
     }
 
-    berekenTotaal() {
-        return this.aantal * this.prijs;
+    berekenSubtotaal() {
+        let totaal = 0;
+         for (const regel of bestelregels) {
+            totaal += regel.berekenSubtotaal();
+        }   
+        return totaal;
+
     }
 }
 
-const brokken = new Bestelregel("Brokken", 2, 5.99);
-console.log(brokken.berekenTotaal());
+const royalCanin = new Bestelregel("Brokken", 2, 5.99);
+
+const whiscas = new Bestelregel("Whiscas", 1, 3.99);
+
+const trekspeeltje = new Bestelregel("Trekspeeltje", 1, 7.99);
+
+trekspeeltje.berekenSubtotaal = function() {
+    return this.aantal * this.prijs;
+}
+
+console.log(trekspeeltje.berekenSubtotaal());
+
+
+
